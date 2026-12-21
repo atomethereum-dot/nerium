@@ -48,7 +48,7 @@
 <meta property="og:site_name" content="Nereum">
 <meta property="og:url" content="https://nereum.xyz/whitepaper/">
 <meta property="og:title" content="Nereum — Whitepaper">
-<meta property="og:description" content="The network, the protocol and the token, in 21 sections. Nereum Finance LLC, Miami, Florida.">
+<meta property="og:description" content="NereumEVM, the post-quantum blockchain: the network, the protocol and the token, in 21 sections. Nereum Finance LLC, Miami, Florida.">
 <meta property="og:image" content="https://nereum.xyz/whitepaper/og-intro.jpg?v=13">
 <meta property="og:image:secure_url" content="https://nereum.xyz/whitepaper/og-intro.jpg?v=13">
 <meta property="og:image:type" content="image/jpeg">
@@ -58,7 +58,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nereum — Whitepaper">
-<meta name="twitter:description" content="The network, the protocol and the token, in 21 sections. Nereum Finance LLC, Miami, Florida.">
+<meta name="twitter:description" content="NereumEVM, the post-quantum blockchain: the network, the protocol and the token, in 21 sections. Nereum Finance LLC, Miami, Florida.">
 <meta name="twitter:image" content="https://nereum.xyz/whitepaper/og-intro.jpg?v=13">
 <meta name="twitter:image:alt" content="Nereum Whitepaper — Introduction: a Layer 1 built for real-world assets">
 <style>
@@ -1372,8 +1372,8 @@ faq:{tipo:'cadena',
 const PAGS_ES={
 
 introduction:{grupo:'Resumen', titulo:'Introducción', html:`
-<p><strong>Nereum es una blockchain de capa 1 con la tokenización de activos
-reales integrada en el protocolo:</strong> inmuebles, crédito privado, deuda,
+<p><strong>Nereum es una blockchain de capa 1 —NereumEVM— con seguridad
+poscuántica y la tokenización de activos reales integrada en el protocolo:</strong> inmuebles, crédito privado, deuda,
 facturas y fondos emitidos, gobernados y liquidados directamente en la red.</p>
 
 <p>Detrás está <strong>Nereum Finance LLC</strong>, registrada en <strong>Miami,
@@ -1509,7 +1509,7 @@ red no resulta utilizable de extremo a extremo.</p>
 
 <h3 class="fase-t">Expansión <span class="est proc">En proceso</span></h3>
 <ul class="hitos">
-  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Desarrollo de la infraestructura Nereum Blockchain</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Desarrollo de NereumEVM, la blockchain poscuántica</span></li>
   <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Desarrollo de la interfaz de Assets Tokenization</span></li>
   <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Desarrollo de la interfaz de minería de BTC en línea</span></li>
   <li hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Presencia en los principales medios cripto y web3</span></li>
@@ -1827,7 +1827,7 @@ network:{grupo:'Protocolo', titulo:'NereumEVM — Blockchain', html:`
 no.</strong></p>
 
 <p>Es una blockchain completa: sus propios validadores, su propio consenso, su
-propio token y su propio estado. Es compatible con EVM, así que ejecuta contratos
+propio token y su propio estado, con seguridad poscuántica. Es compatible con EVM, así que ejecuta contratos
 inteligentes estándar y cualquier desarrollador que haya trabajado en Ethereum
 puede construir aquí sin aprender nada nuevo.</p>
 
@@ -1852,6 +1852,43 @@ despliega encima de una red se puede rodear: lleva el activo a un mercado que no
 ejecuta tu contrato y la regla deja de viajar con él. Una regla que aplican los
 validadores no se puede dejar atrás, porque en esta red no hay ningún sitio donde
 no rija.</p>
+
+<h2 id="poscuantica">Seguridad poscuántica</h2>
+<p><strong>NereumEVM está construida para seguir siendo segura cuando existan
+ordenadores cuánticos capaces de romper la criptografía que usan hoy casi todas
+las blockchains.</strong></p>
+
+<p>Bitcoin, Ethereum y la mayoría de las redes protegen las cuentas con firmas
+de curva elíptica. Un ordenador cuántico lo bastante grande, con el algoritmo de
+Shor, podría calcular la clave privada a partir de la pública, y en una
+blockchain la clave pública queda a la vista en cuanto una cuenta firma su
+primera transacción. Quien tuviera esa máquina podría mover los fondos de
+cualquiera.</p>
+
+<p>Para una red que registra inmuebles, préstamos y facturas que viven diez o
+veinte años, ese riesgo cae dentro de la vida del propio activo. Por eso la
+seguridad poscuántica no se deja para una migración futura: es parte de la
+cadena desde su diseño.</p>
+
+<h3>En qué se basa</h3>
+<p>La criptografía de NereumEVM se basa en los estándares poscuánticos que el
+<strong>NIST</strong> —el organismo de normas técnicas de Estados Unidos— publicó
+en 2024 tras ocho años de evaluación pública: <strong>ML-KEM</strong> (FIPS 203),
+<strong>ML-DSA</strong> (FIPS 204) y <strong>SLH-DSA</strong> (FIPS 205). Son
+algoritmos diseñados para resistir tanto a los ordenadores de hoy como a los
+cuánticos.</p>
+
+<h3>Qué protege</h3>
+<ul>
+  <li><strong>Las cuentas.</strong> Las firmas que autorizan cada transacción.</li>
+  <li><strong>Los validadores.</strong> Las firmas con las que proponen y confirman cada bloque.</li>
+  <li><strong>La red.</strong> Las conexiones entre los nodos que la forman.</li>
+</ul>
+
+<h3>Qué no cambia</h3>
+<p>Sigue siendo compatible con EVM: los contratos inteligentes, las herramientas
+y los lenguajes de Ethereum funcionan igual. Lo que cambia es la criptografía que
+protege las cuentas y los bloques, no la forma de construir sobre la cadena.</p>
 
 <h2 id="capas">Una cadena, cuatro capas</h2>
 <p>Todo activo emitido en Nereum pasa por las cuatro cada vez que se mueve.</p>
@@ -1961,7 +1998,8 @@ imponer un juez pese a lo que diga la cadena</strong>.</p>
 `},
 
 scan:{grupo:'Protocolo', titulo:'NereumEVM — Explorer', html:`
-<p><strong>NereumEVM Explorer es el explorador de bloques de la red:</strong> una web
+<p><strong>NereumEVM Explorer es el explorador de bloques de NereumEVM, la blockchain
+poscuántica de Nereum:</strong> una web
 pública en <a class="enl" href="https://nereum.xyz/explorer"><strong>nereum.xyz/explorer</strong></a> que
 lee la cadena y muestra lo que hay en ella — cada bloque, cada transacción, cada
 dirección y cada contrato desplegado.</p>
@@ -2515,6 +2553,13 @@ directamente.</p>
 reglas las hace cumplir el protocolo en cada transferencia, antes de liquidar: si
 alguna comprobación falla, la transferencia no entra en el libro.</p>
 
+<h3>¿Qué significa que NereumEVM sea poscuántica?</h3>
+<p>Que su criptografía se basa en los estándares poscuánticos del NIST —ML-KEM,
+ML-DSA y SLH-DSA—, pensados para resistir a los ordenadores cuánticos. Las firmas
+de curva elíptica que usan hoy la mayoría de las blockchains podrían romperse con
+un ordenador cuántico lo bastante grande; NereumEVM no depende de ellas. Ver
+<a class="enl" href="#/network">NereumEVM — Blockchain</a>.</p>
+
 <h3>¿Quién es el equipo?</h3>
 <p>Verificado por un tercero, CyberScope —ver <a class="enl" href="#/kyc">KYC
 del equipo</a>— y operando a través de una empresa registrada en Miami, Florida,
@@ -2582,8 +2627,8 @@ const PAGS = {
   introduction:{
     grupo:'Overview', titulo:'Introduction',
     html:`
-<p><strong>Nereum is a Layer 1 blockchain with real-world asset tokenization
-built into the protocol:</strong> property, private credit, debt, invoices and
+<p><strong>Nereum is a Layer 1 blockchain — NereumEVM — with post-quantum
+security and real-world asset tokenization built into the protocol:</strong> property, private credit, debt, invoices and
 funds issued, governed and settled directly on the network.</p>
 
 <p><strong>Nereum Finance LLC</strong>, registered in <strong>Miami,
@@ -2719,7 +2764,7 @@ the network is not usable end to end.</p>
 
 <h3 class="fase-t">Expansion <span class="est proc">In progress</span></h3>
 <ul class="hitos">
-  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Development of the Nereum Blockchain infrastructure</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Development of NereumEVM, the post-quantum blockchain</span></li>
   <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Development of the Assets Tokenization interface</span></li>
   <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Development of the online BTC mining interface</span></li>
   <li hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Coverage in the main crypto and web3 outlets</span></li>
@@ -2773,7 +2818,7 @@ technically obvious option for issuing a real-world asset on-chain.</p>
 written and what does not.</strong></p>
 
 <p>It is a complete blockchain: its own validators, its own consensus, its own
-token and its own state. It is EVM-compatible, so it runs standard smart
+token and its own state, with post-quantum security. It is EVM-compatible, so it runs standard smart
 contracts and any developer who has built on Ethereum can build here without
 learning anything new.</p>
 
@@ -2798,6 +2843,40 @@ top of a network can be routed around — move the asset to a venue that does no
 run your contract and the rule stops travelling with it. A rule the validators
 enforce cannot be left behind, because there is nowhere on this network where it
 does not apply.</p>
+
+<h2 id="poscuantica">Post-quantum security</h2>
+<p><strong>NereumEVM is built to stay secure once quantum computers can break the
+cryptography almost every blockchain uses today.</strong></p>
+
+<p>Bitcoin, Ethereum and most networks protect accounts with elliptic-curve
+signatures. A large enough quantum computer running Shor's algorithm could derive
+a private key from its public key, and on a blockchain the public key is visible
+as soon as an account signs its first transaction. Whoever had that machine could
+move anyone's funds.</p>
+
+<p>For a network that records property, loans and invoices that live for ten or
+twenty years, that risk falls within the life of the asset itself. That is why
+post-quantum security is not left for a future migration: it is part of the chain
+by design.</p>
+
+<h3>What it is based on</h3>
+<p>NereumEVM's cryptography is based on the post-quantum standards that
+<strong>NIST</strong> — the United States' technical standards body — published
+in 2024 after eight years of public evaluation: <strong>ML-KEM</strong> (FIPS 203),
+<strong>ML-DSA</strong> (FIPS 204) and <strong>SLH-DSA</strong> (FIPS 205). They are
+designed to resist both today's computers and quantum ones.</p>
+
+<h3>What it protects</h3>
+<ul>
+  <li><strong>Accounts.</strong> The signatures that authorise every transaction.</li>
+  <li><strong>Validators.</strong> The signatures they use to propose and confirm every block.</li>
+  <li><strong>The network.</strong> The connections between the nodes that form it.</li>
+</ul>
+
+<h3>What does not change</h3>
+<p>It is still EVM-compatible: Ethereum's smart contracts, tools and languages work
+the same. What changes is the cryptography that protects accounts and blocks, not
+the way you build on the chain.</p>
 
 <h2 id="capas">One chain, four layers</h2>
 <p>Every asset issued on Nereum passes through all four, every time it moves.</p>
@@ -2908,7 +2987,8 @@ what the chain says</strong>.</p>
   scan:{
     grupo:'Protocol', titulo:'NereumEVM — Explorer',
     html:`
-<p><strong>NereumEVM Explorer is the network's block explorer:</strong> a public
+<p><strong>NereumEVM Explorer is the block explorer of NereumEVM, Nereum's
+post-quantum blockchain:</strong> a public
 website at <a class="enl" href="https://nereum.xyz/explorer"><strong>nereum.xyz/explorer</strong></a> that
 reads the chain and shows what is on it — every block, every transaction, every
 address and every deployed contract.</p>
@@ -3215,6 +3295,13 @@ answer is not settled yet, it says so.</p>
 <p>On Ethereum the token is on-chain and the rules governing it are not. Here the
 rules are enforced by the protocol on every transfer, before settlement: if any
 check fails, the transfer never enters the ledger.</p>
+
+<h3>What does it mean that NereumEVM is post-quantum?</h3>
+<p>That its cryptography is based on NIST's post-quantum standards — ML-KEM,
+ML-DSA and SLH-DSA — designed to resist quantum computers. The elliptic-curve
+signatures most blockchains use today could be broken by a large enough quantum
+computer; NereumEVM does not depend on them. See
+<a class="enl" href="#/network">NereumEVM — Blockchain</a>.</p>
 
 <h3>Who is the team?</h3>
 <p>Verified by a third party, CyberScope — see <a class="enl" href="#/kyc">Team KYC</a> —
