@@ -44,9 +44,9 @@ chk('el precio se llama así', txt.includes('Seed Round price'), true);
 chk('el multiplicador también', txt.includes('from Seed Round to listing'), true);
 chk('y el botón', txt.includes('Join the Seed Round'), true);
 chk('la descripción social', await pg.locator('meta[property="og:description"]').getAttribute('content'),
-    'Issue, move and settle real-world assets on a chain built for them. Seed Round open.');
+    'Issue, move and settle real-world assets on NereumEVM, the post-quantum blockchain built for them. Seed Round open.');
 chk('y la de twitter', await pg.locator('meta[name="twitter:description"]').getAttribute('content'),
-    'Issue, move and settle real-world assets on a chain built for them. Seed Round open.');
+    'Issue, move and settle real-world assets on NereumEVM, the post-quantum blockchain built for them. Seed Round open.');
 chk('sin errores', errs.length, 0);
 
 // ── traducido al español, sigue diciendo Seed Round ─────────────────────────

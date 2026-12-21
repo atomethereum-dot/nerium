@@ -356,5 +356,11 @@
  "Public certificate · CyberScope": "Sertifikat publik · CyberScope",
  "The token contract deployed, verified and audited by CyberScope, the company registered in Florida and the team KYC verified by CyberScope. Each step is checkable by someone who is not us.": "Kontrak token telah di-deploy, diverifikasi, dan diaudit oleh CyberScope, perusahaan terdaftar di Florida, dan KYC tim telah diverifikasi oleh CyberScope. Setiap langkah dapat diperiksa oleh pihak selain kami.",
  "Team KYC verified · CyberScope": "KYC tim terverifikasi · CyberScope",
- "Audit & KYC by CyberScope": "Audit & KYC oleh CyberScope"
+ "Audit & KYC by CyberScope": "Audit & KYC oleh CyberScope",
+ "A post-quantum chain for real assets": "Rantai pasca-kuantum untuk aset dunia nyata",
+ "Our main blockchain, secured with post-quantum cryptography based on NIST standards, so accounts and blocks stay safe even against quantum computers. Own validators, own consensus, EVM-compatible.": "Blockchain utama kami, dilindungi kriptografi pasca-kuantum berbasis standar NIST, sehingga akun dan blok tetap aman bahkan dari komputer kuantum. Validator sendiri, konsensus sendiri, kompatibel dengan EVM.",
+ "Open the NereumEVM explorer →": "Buka explorer NereumEVM →",
+ "Development of NereumEVM, the post-quantum blockchain": "Pengembangan NereumEVM, blockchain pasca-kuantum",
+ "Post-quantum asset chain": "Rantai aset pasca-kuantum",
+ "Nereum Finance · Post-quantum blockchain for real-world assets": "Nereum Finance · Blockchain pasca-kuantum untuk aset dunia nyata"
 }

@@ -356,5 +356,11 @@
  "Public certificate · CyberScope": "公開証明書 · CyberScope",
  "The token contract deployed, verified and audited by CyberScope, the company registered in Florida and the team KYC verified by CyberScope. Each step is checkable by someone who is not us.": "トークンコントラクトはデプロイ・検証され CyberScope の監査を完了、会社はフロリダ州で登記済み、チームの KYC は CyberScope が確認済みです。各ステップは私たち以外の誰でも確認できます。",
  "Team KYC verified · CyberScope": "チームの KYC 確認済み · CyberScope",
- "Audit & KYC by CyberScope": "CyberScope による監査と KYC"
+ "Audit & KYC by CyberScope": "CyberScope による監査と KYC",
+ "A post-quantum chain for real assets": "実物資産のためのポスト量子チェーン",
+ "Our main blockchain, secured with post-quantum cryptography based on NIST standards, so accounts and blocks stay safe even against quantum computers. Own validators, own consensus, EVM-compatible.": "NIST 標準に基づくポスト量子暗号で守られた、私たちのメインブロックチェーンです。量子コンピューターに対しても、アカウントとブロックは安全なままです。独自のバリデーターと独自のコンセンサスを持ち、EVM に対応しています。",
+ "Open the NereumEVM explorer →": "NereumEVM エクスプローラーを開く →",
+ "Development of NereumEVM, the post-quantum blockchain": "ポスト量子ブロックチェーン NereumEVM の開発",
+ "Post-quantum asset chain": "ポスト量子アセットチェーン",
+ "Nereum Finance · Post-quantum blockchain for real-world assets": "Nereum Finance · 実物資産のためのポスト量子ブロックチェーン"
 }

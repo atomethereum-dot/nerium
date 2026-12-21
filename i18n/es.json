@@ -356,5 +356,11 @@
  "Public certificate · CyberScope": "Certificado público · CyberScope",
  "The token contract deployed, verified and audited by CyberScope, the company registered in Florida and the team KYC verified by CyberScope. Each step is checkable by someone who is not us.": "El contrato del token desplegado, verificado y auditado por CyberScope, la empresa registrada en Florida y el KYC del equipo verificado por CyberScope. Cada paso lo puede comprobar alguien que no somos nosotros.",
  "Team KYC verified · CyberScope": "KYC del equipo verificado · CyberScope",
- "Audit & KYC by CyberScope": "Auditoría y KYC por CyberScope"
+ "Audit & KYC by CyberScope": "Auditoría y KYC por CyberScope",
+ "A post-quantum chain for real assets": "Una cadena poscuántica para activos reales",
+ "Our main blockchain, secured with post-quantum cryptography based on NIST standards, so accounts and blocks stay safe even against quantum computers. Own validators, own consensus, EVM-compatible.": "Nuestra blockchain principal, protegida con criptografía poscuántica basada en los estándares del NIST, para que las cuentas y los bloques sigan seguros incluso frente a computadoras cuánticas. Validadores propios, consenso propio y compatible con EVM.",
+ "Open the NereumEVM explorer →": "Abrir el explorador de NereumEVM →",
+ "Development of NereumEVM, the post-quantum blockchain": "Desarrollo de NereumEVM, la blockchain poscuántica",
+ "Post-quantum asset chain": "Cadena de activos poscuántica",
+ "Nereum Finance · Post-quantum blockchain for real-world assets": "Nereum Finance · Blockchain poscuántica para activos del mundo real"
 }

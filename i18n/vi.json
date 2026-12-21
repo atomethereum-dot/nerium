@@ -356,5 +356,11 @@
  "Public certificate · CyberScope": "Chứng chỉ công khai · CyberScope",
  "The token contract deployed, verified and audited by CyberScope, the company registered in Florida and the team KYC verified by CyberScope. Each step is checkable by someone who is not us.": "Hợp đồng token đã được triển khai, xác minh và kiểm toán bởi CyberScope, công ty đã đăng ký tại Florida và KYC của đội ngũ đã được CyberScope xác minh. Mỗi bước đều có thể được kiểm chứng bởi người không phải chúng tôi.",
  "Team KYC verified · CyberScope": "KYC đội ngũ đã xác minh · CyberScope",
- "Audit & KYC by CyberScope": "Kiểm toán & KYC bởi CyberScope"
+ "Audit & KYC by CyberScope": "Kiểm toán & KYC bởi CyberScope",
+ "A post-quantum chain for real assets": "Chuỗi hậu lượng tử cho tài sản thực",
+ "Our main blockchain, secured with post-quantum cryptography based on NIST standards, so accounts and blocks stay safe even against quantum computers. Own validators, own consensus, EVM-compatible.": "Blockchain chính của chúng tôi, được bảo vệ bằng mật mã hậu lượng tử dựa trên tiêu chuẩn NIST, để tài khoản và khối luôn an toàn ngay cả trước máy tính lượng tử. Trình xác thực riêng, cơ chế đồng thuận riêng, tương thích EVM.",
+ "Open the NereumEVM explorer →": "Mở trình khám phá NereumEVM →",
+ "Development of NereumEVM, the post-quantum blockchain": "Phát triển NereumEVM, blockchain hậu lượng tử",
+ "Post-quantum asset chain": "Chuỗi tài sản hậu lượng tử",
+ "Nereum Finance · Post-quantum blockchain for real-world assets": "Nereum Finance · Blockchain hậu lượng tử cho tài sản thực"
 }

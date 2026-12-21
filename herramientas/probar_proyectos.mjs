@@ -52,8 +52,9 @@ const di = (c, t) => { if (c) { ok++; console.log('  ok  ' + t) } else { mal++; 
 /* Los textos de las cuatro estaciones, como los tenia la seccion antes del
    tunel: el rediseño cambio el dibujo, no lo que se promete. */
 const ESTACIONES = [
-  { t:'The chain', est:'Testnet · 75% to mainnet', cta:'https://nereum.xyz/explorer',
-    p:'Own validators, own consensus, EVM-compatible. Every transfer is cleared against the asset\'s policy before it is written — in the protocol, not in a contract on top.' },
+  /* la cadena principal es NereumEVM, con seguridad post-cuantica */
+  { t:'NereumEVM', est:'Testnet · 75% to mainnet', cta:'https://nereum.xyz/explorer',
+    p:'Our main blockchain, secured with post-quantum cryptography based on NIST standards, so accounts and blocks stay safe even against quantum computers. Own validators, own consensus, EVM-compatible.' },
   { t:'Asset tokenization', est:'Testnet · 75% to mainnet', cta:'https://nereum.xyz/explorer/#/tokenize',
     p:'Describe the asset, attach its documentation, choose the conditions that travel with it, and issue. No custom contract to write and no audit to commission for every issuance.' },
   { t:'NereumEVM DEX', est:'App live · 75% to mainnet', cta:'https://nereum.xyz/app/',

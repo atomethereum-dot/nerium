@@ -356,5 +356,11 @@
  "Public certificate · CyberScope": "公开证书 · CyberScope",
  "The token contract deployed, verified and audited by CyberScope, the company registered in Florida and the team KYC verified by CyberScope. Each step is checkable by someone who is not us.": "代币合约已部署、验证并经 CyberScope 审计，公司已在佛罗里达州注册，团队 KYC 已由 CyberScope 验证。每一步都可以由我们以外的人核实。",
  "Team KYC verified · CyberScope": "团队 KYC 已验证 · CyberScope",
- "Audit & KYC by CyberScope": "CyberScope 审计与 KYC"
+ "Audit & KYC by CyberScope": "CyberScope 审计与 KYC",
+ "A post-quantum chain for real assets": "为真实世界资产打造的后量子公链",
+ "Our main blockchain, secured with post-quantum cryptography based on NIST standards, so accounts and blocks stay safe even against quantum computers. Own validators, own consensus, EVM-compatible.": "我们的主链，采用基于 NIST 标准的后量子密码学保护，即使面对量子计算机，账户和区块依然安全。自有验证者、自有共识，并兼容 EVM。",
+ "Open the NereumEVM explorer →": "打开 NereumEVM 区块浏览器 →",
+ "Development of NereumEVM, the post-quantum blockchain": "开发后量子区块链 NereumEVM",
+ "Post-quantum asset chain": "后量子资产公链",
+ "Nereum Finance · Post-quantum blockchain for real-world assets": "Nereum Finance · 面向真实世界资产的后量子区块链"
 }

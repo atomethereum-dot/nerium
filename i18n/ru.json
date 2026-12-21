@@ -356,5 +356,11 @@
  "Public certificate · CyberScope": "Публичный сертификат · CyberScope",
  "The token contract deployed, verified and audited by CyberScope, the company registered in Florida and the team KYC verified by CyberScope. Each step is checkable by someone who is not us.": "Контракт токена развёрнут, верифицирован и прошёл аудит CyberScope, компания зарегистрирована во Флориде, KYC команды подтверждён CyberScope. Каждый шаг может проверить кто-то, кроме нас.",
  "Team KYC verified · CyberScope": "KYC команды подтверждён · CyberScope",
- "Audit & KYC by CyberScope": "Аудит и KYC от CyberScope"
+ "Audit & KYC by CyberScope": "Аудит и KYC от CyberScope",
+ "A post-quantum chain for real assets": "Постквантовый блокчейн для реальных активов",
+ "Our main blockchain, secured with post-quantum cryptography based on NIST standards, so accounts and blocks stay safe even against quantum computers. Own validators, own consensus, EVM-compatible.": "Наш основной блокчейн, защищённый постквантовой криптографией на основе стандартов NIST: аккаунты и блоки остаются в безопасности даже перед квантовыми компьютерами. Собственные валидаторы, собственный консенсус, совместимость с EVM.",
+ "Open the NereumEVM explorer →": "Открыть обозреватель NereumEVM →",
+ "Development of NereumEVM, the post-quantum blockchain": "Разработка NereumEVM — постквантового блокчейна",
+ "Post-quantum asset chain": "Постквантовый блокчейн активов",
+ "Nereum Finance · Post-quantum blockchain for real-world assets": "Nereum Finance · постквантовый блокчейн для реальных активов"
 }

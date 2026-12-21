@@ -356,5 +356,11 @@
  "Public certificate · CyberScope": "شهادة عامة · CyberScope",
  "The token contract deployed, verified and audited by CyberScope, the company registered in Florida and the team KYC verified by CyberScope. Each step is checkable by someone who is not us.": "عقد العملة منشور ومُتحقَّق منه ومدقَّق من CyberScope، والشركة مسجلة في فلوريدا، وتم التحقق من KYC الفريق بواسطة CyberScope. يمكن لأي شخص غيرنا التحقق من كل خطوة.",
  "Team KYC verified · CyberScope": "تم التحقق من KYC الفريق · CyberScope",
- "Audit & KYC by CyberScope": "التدقيق وKYC من CyberScope"
+ "Audit & KYC by CyberScope": "التدقيق وKYC من CyberScope",
+ "A post-quantum chain for real assets": "سلسلة ما بعد الكم للأصول الحقيقية",
+ "Our main blockchain, secured with post-quantum cryptography based on NIST standards, so accounts and blocks stay safe even against quantum computers. Own validators, own consensus, EVM-compatible.": "سلسلتنا الرئيسية، محمية بتشفير ما بعد الكم المبني على معايير NIST، لتبقى الحسابات والكتل آمنة حتى أمام الحواسيب الكمومية. مدققون خاصون وإجماع خاص وتوافق مع EVM.",
+ "Open the NereumEVM explorer →": "افتح مستكشف NereumEVM →",
+ "Development of NereumEVM, the post-quantum blockchain": "تطوير NereumEVM، سلسلة الكتل ما بعد الكم",
+ "Post-quantum asset chain": "سلسلة أصول ما بعد الكم",
+ "Nereum Finance · Post-quantum blockchain for real-world assets": "Nereum Finance · سلسلة كتل ما بعد الكم للأصول الحقيقية"
 }

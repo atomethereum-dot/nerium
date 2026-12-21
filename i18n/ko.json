@@ -356,5 +356,11 @@
  "Public certificate · CyberScope": "공개 인증서 · CyberScope",
  "The token contract deployed, verified and audited by CyberScope, the company registered in Florida and the team KYC verified by CyberScope. Each step is checkable by someone who is not us.": "토큰 컨트랙트는 배포·검증되었고 CyberScope의 감사를 받았으며, 회사는 플로리다에 등록되었고 팀 KYC는 CyberScope가 확인했습니다. 모든 단계는 우리가 아닌 누구나 확인할 수 있습니다.",
  "Team KYC verified · CyberScope": "팀 KYC 확인 완료 · CyberScope",
- "Audit & KYC by CyberScope": "CyberScope 감사 및 KYC"
+ "Audit & KYC by CyberScope": "CyberScope 감사 및 KYC",
+ "A post-quantum chain for real assets": "실물 자산을 위한 포스트 양자 체인",
+ "Our main blockchain, secured with post-quantum cryptography based on NIST standards, so accounts and blocks stay safe even against quantum computers. Own validators, own consensus, EVM-compatible.": "NIST 표준 기반의 포스트 양자 암호로 보호되는 우리의 메인 블록체인으로, 양자 컴퓨터 앞에서도 계정과 블록이 안전하게 유지됩니다. 자체 검증자와 자체 합의를 갖추고 EVM과 호환됩니다.",
+ "Open the NereumEVM explorer →": "NereumEVM 익스플로러 열기 →",
+ "Development of NereumEVM, the post-quantum blockchain": "포스트 양자 블록체인 NereumEVM 개발",
+ "Post-quantum asset chain": "포스트 양자 자산 체인",
+ "Nereum Finance · Post-quantum blockchain for real-world assets": "Nereum Finance · 실물 자산을 위한 포스트 양자 블록체인"
 }
