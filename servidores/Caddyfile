@@ -1,0 +1,14 @@
+# Nodo publico de NereumEVM por HTTPS. Caddy pide y renueva el certificado solo;
+# el dominio tiene que apuntar (registro A) a la IP de este servidor.
+#
+#   https://@DOMINIO@      JSON-RPC (qrl_*, net_*, web3_*)
+#   wss://@DOMINIO@/ws     WebSocket
+@DOMINIO@ {
+	encode gzip
+	handle /ws* {
+		reverse_proxy 127.0.0.1:8546
+	}
+	handle {
+		reverse_proxy 127.0.0.1:8545
+	}
+}

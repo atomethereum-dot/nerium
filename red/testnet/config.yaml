@@ -1,0 +1,22 @@
+# NereumEVM testnet · consenso
+#
+# Parte de los valores de la red principal de QRL (preset mainnet: 128 slots por
+# epoca) y cambia solo lo que es configuracion, no preset. Con slots de 6 s una
+# epoca dura 12,8 min y un bloque queda final en unos 25-40 min.
+PRESET_BASE: 'mainnet'
+CONFIG_NAME: 'nereumevm-testnet'
+
+# Genesis: 4 validadores bastan para arrancar la testnet; despues se suman mas
+# con depositos.
+MIN_GENESIS_ACTIVE_VALIDATOR_COUNT: 4
+GENESIS_FORK_VERSION: 0x6e72000a
+GENESIS_DELAY: 30
+
+SECONDS_PER_SLOT: 6
+
+# Identificador de la red de ejecucion: 637387 («NEREUM» en un teclado de
+# telefono, +1 por ser testnet; 637386 queda para la red principal).
+DEPOSIT_CHAIN_ID: 637387
+DEPOSIT_NETWORK_ID: 637387
+# El contrato de depositos vive en el genesis en esta direccion.
+DEPOSIT_CONTRACT_ADDRESS: Q42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242

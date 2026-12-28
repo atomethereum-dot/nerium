@@ -1,0 +1,161 @@
+diff --git a/cmd/nereum-prueba/main.go b/cmd/nereum-prueba/main.go
+new file mode 100644
+index 0000000..708b70e
+--- /dev/null
++++ b/cmd/nereum-prueba/main.go
+@@ -0,0 +1,155 @@
++// nereum-prueba: prueba de humo de la red NereumEVM.
++//
++// Firma con ML-DSA-87 (NIST FIPS 204) una transferencia, despliega un contrato
++// contador, lo usa y comprueba que la red rechaza una firma alterada.
++package main
++
++import (
++	"context"
++	"flag"
++	"fmt"
++	"log"
++	"math/big"
++	"os"
++	"strings"
++	"time"
++
++	"github.com/theQRL/go-qrl/accounts/keystore"
++	"github.com/theQRL/go-qrl/common"
++	"github.com/theQRL/go-qrl/core/types"
++	"github.com/theQRL/go-qrl/qrlclient"
++
++	qrl "github.com/theQRL/go-qrl"
++)
++
++func cargar(ruta, clave string) *keystore.Key {
++	j, err := os.ReadFile(ruta)
++	if err != nil {
++		log.Fatal(err)
++	}
++	k, err := keystore.DecryptKey(j, clave)
++	if err != nil {
++		log.Fatalf("no se pudo abrir %s: %v", ruta, err)
++	}
++	return k
++}
++
++func esperarRecibo(c *qrlclient.Client, h common.Hash512) *types.Receipt {
++	for i := 0; i < 60; i++ {
++		r, err := c.TransactionReceipt(context.Background(), h)
++		if err == nil && r != nil {
++			return r
++		}
++		time.Sleep(time.Second)
++	}
++	log.Fatalf("sin recibo para %x", h)
++	return nil
++}
++
++func enviar(c *qrlclient.Client, k *keystore.Key, chain *big.Int, to *common.Address, valor *big.Int, datos []byte) *types.Receipt {
++	ctx := context.Background()
++	nonce, err := c.PendingNonceAt(ctx, k.Address)
++	if err != nil {
++		log.Fatal(err)
++	}
++	tip, _ := c.SuggestGasTipCap(ctx)
++	cab, _ := c.HeaderByNumber(ctx, nil)
++	cap := new(big.Int).Add(new(big.Int).Mul(cab.BaseFee, big.NewInt(2)), tip)
++	gas, err := c.EstimateGas(ctx, qrl.CallMsg{From: k.Address, To: to, Value: valor, Data: datos})
++	if err != nil {
++		log.Fatalf("estimar gas: %v", err)
++	}
++	tx := types.NewTx(&types.DynamicFeeTx{ChainID: chain, Nonce: nonce, GasTipCap: tip, GasFeeCap: cap,
++		Gas: gas + gas/5, To: to, Value: valor, Data: datos})
++	firmada, err := types.SignTx(tx, types.NewZondSigner(chain), k.Wallet)
++	if err != nil {
++		log.Fatal(err)
++	}
++	firma, clave := firmada.RawSignatureValue(), firmada.RawPublicKeyValue()
++	fmt.Printf("  firma ML-DSA-87: %d bytes, clave publica: %d bytes\n", len(firma), len(clave))
++	if err := c.SendTransaction(ctx, firmada); err != nil {
++		log.Fatalf("enviar: %v", err)
++	}
++	fmt.Printf("  transaccion %x…\n", firmada.Hash().Bytes()[:12])
++	return esperarRecibo(c, firmada.Hash())
++}
++
++func main() {
++	rpcURL := flag.String("rpc", "http://127.0.0.1:8545", "nodo RPC de la red")
++	cartera := flag.String("cartera", "", "archivo de la cartera que paga (keystore de qrlkey)")
++	claveArchivo := flag.String("clave-archivo", "", "archivo con la contrasena de la cartera")
++	destino := flag.String("destino", "", "direccion Q… que recibe la transferencia de prueba")
++	flag.Parse()
++	if *cartera == "" || *claveArchivo == "" || *destino == "" {
++		log.Fatal("uso: nereum-prueba --rpc URL --cartera faucet.json --clave-archivo clave.txt --destino Q…")
++	}
++	clave, err := os.ReadFile(*claveArchivo)
++	if err != nil {
++		log.Fatal(err)
++	}
++	ctx := context.Background()
++	c, err := qrlclient.Dial(*rpcURL)
++	if err != nil {
++		log.Fatal(err)
++	}
++	chain, _ := c.ChainID(ctx)
++	faucet := cargar(*cartera, strings.TrimSpace(string(clave)))
++	u2Dir, err := common.NewAddressFromString(*destino)
++	if err != nil {
++		log.Fatalf("destino: %v", err)
++	}
++	fmt.Printf("red %d, bloque %d\n", chain, must(c.BlockNumber(ctx)))
++
++	// 1 · transferencia firmada con ML-DSA-87
++	fmt.Println("1 · transferencia de prueba (1234.5 tNRM)")
++	valor, _ := new(big.Int).SetString("1234500000000000000000", 10)
++	antes, _ := c.BalanceAt(ctx, u2Dir, nil)
++	r := enviar(c, faucet, chain, &u2Dir, valor, nil)
++	despues, _ := c.BalanceAt(ctx, u2Dir, nil)
++	fmt.Printf("  estado %d en el bloque %d, gas %d; saldo del destino: %s -> %s\n", r.Status, r.BlockNumber, r.GasUsed, antes, despues)
++
++	// 2 · contrato contador: cada transaccion suma 1 y devuelve el valor
++	fmt.Println("2 · desplegar un contrato contador")
++	// QRVM: palabras de 512 bits (64 bytes), DUP1 = 0xa0, PUSH1..PUSH64 = 0x60..0x9f
++	runtime := common.FromHex("600054600101a060005560005260406000f3")
++	init := append(common.FromHex(fmt.Sprintf("60%02x600c60003960%02x6000f3", len(runtime), len(runtime))), runtime...)
++	r = enviar(c, faucet, chain, nil, big.NewInt(0), init)
++	contrato := r.ContractAddress
++	codigo, _ := c.CodeAt(ctx, contrato, nil)
++	fmt.Printf("  estado %d, contrato %s…, codigo %d bytes\n", r.Status, contrato.Hex()[:18], len(codigo))
++	fmt.Println("3 · usar el contrato dos veces")
++	enviar(c, faucet, chain, &contrato, big.NewInt(0), nil)
++	enviar(c, faucet, chain, &contrato, big.NewInt(0), nil)
++	v, _ := c.StorageAt(ctx, contrato, common.StorageKey{}, nil)
++	fmt.Printf("  contador guardado en la cadena: %d\n", new(big.Int).SetBytes(v))
++
++	// 4 · una firma alterada no entra
++	fmt.Println("4 · firma alterada")
++	nonce, _ := c.PendingNonceAt(ctx, faucet.Address)
++	tip, _ := c.SuggestGasTipCap(ctx)
++	cab, _ := c.HeaderByNumber(ctx, nil)
++	tx := types.NewTx(&types.DynamicFeeTx{ChainID: chain, Nonce: nonce, GasTipCap: tip,
++		GasFeeCap: new(big.Int).Add(new(big.Int).Mul(cab.BaseFee, big.NewInt(2)), tip), Gas: 100000, To: &u2Dir, Value: big.NewInt(1)})
++	firmada, _ := types.SignTx(tx, types.NewZondSigner(chain), faucet.Wallet)
++	firma, pk := firmada.RawSignatureValue(), firmada.RawPublicKeyValue()
++	var desc [3]byte
++	copy(desc[:], firmada.Descriptor())
++	mala := append([]byte{}, firma...)
++	mala[100] ^= 0xff
++	alterada := types.NewTx(&types.DynamicFeeTx{ChainID: chain, Nonce: nonce, GasTipCap: tip,
++		GasFeeCap: tx.GasFeeCap(), Gas: 100000, To: &u2Dir, Value: big.NewInt(1),
++		Descriptor: desc, ExtraParams: firmada.ExtraParams(), Signature: mala, PublicKey: pk})
++	if err := c.SendTransaction(ctx, alterada); err != nil {
++		fmt.Printf("  rechazada por la red: %v\n", err)
++	} else {
++		fmt.Println("  ¡ACEPTADA! (no deberia)")
++		os.Exit(1)
++	}
++}
++
++func must[T any](v T, err error) T {
++	if err != nil {
++		log.Fatal(err)
++	}
++	return v
++}

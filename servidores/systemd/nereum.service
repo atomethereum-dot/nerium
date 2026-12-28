@@ -1,0 +1,18 @@
+[Unit]
+Description=NereumEVM · @PIEZA@
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=nereum
+Group=nereum
+ExecStart=/opt/nereumevm/scripts/nodo.sh @PIEZA@ /etc/nereum/nodo.env
+Restart=always
+RestartSec=5
+LimitNOFILE=65536
+# un apagado limpio evita reconstruir la base de datos al volver
+KillSignal=SIGINT
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target

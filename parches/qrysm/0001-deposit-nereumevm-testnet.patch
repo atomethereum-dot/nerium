@@ -1,0 +1,30 @@
+diff --git a/cmd/staking-deposit-cli/config/config.go b/cmd/staking-deposit-cli/config/config.go
+index 9112d7e..0bae357 100644
+--- a/cmd/staking-deposit-cli/config/config.go
++++ b/cmd/staking-deposit-cli/config/config.go
+@@ -9,6 +9,9 @@ const (
+ 	BETANET = "betanet"
+ 	MAINNET = "mainnet"
+ 	DEV     = "dev"
++
++	// NereumEVM: red de pruebas publica (GENESIS_FORK_VERSION 0x6e72000a).
++	NEREUMEVM_TESTNET = "nereumevm-testnet"
+ )
+ 
+ type Config struct {
+@@ -50,6 +53,15 @@ func GetConfig() *Config {
+ 				GenesisForkVersion:    ToHex("0x10000038"),
+ 				GenesisValidatorsRoot: ToHex("0x8e0aea32a97da3012c2c158bae29794fd08a098144dfee4ed016272035e0d6da"),
+ 			},
++			// Los depositos se firman con la version de fork y una raiz vacia, asi
++			// que la raiz de validadores no hace falta para crear las claves del
++			// genesis. Se rellena con la de la red una vez generado el genesis
++			// (solo la usan las salidas y los cambios de credenciales).
++			NEREUMEVM_TESTNET: {
++				Name:                  NEREUMEVM_TESTNET,
++				GenesisForkVersion:    ToHex("0x6e72000a"),
++				GenesisValidatorsRoot: ToHex("0x0000000000000000000000000000000000000000000000000000000000000000"),
++			},
+ 		},
+ 	}
+ 	return c
